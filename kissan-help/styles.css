@@ -423,6 +423,74 @@ h3 {
   text-decoration: none;
 }
 
+.local-pacs-contact > a {
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.local-pacs-contact > a:hover {
+  background: var(--green-dark);
+  box-shadow: 0 5px 14px rgba(21, 86, 42, 0.2);
+  transform: translateY(-2px);
+}
+
+.pacs-social-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.local-pacs-contact .pacs-social-link {
+  min-height: 42px;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid rgba(30, 122, 58, 0.22);
+  color: var(--green-dark);
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  font-weight: 750;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.local-pacs-contact .pacs-social-link:hover {
+  color: var(--white);
+  border-color: var(--green);
+  background: var(--green);
+  box-shadow: 0 5px 14px rgba(21, 86, 42, 0.18);
+  transform: translateY(-2px);
+}
+
+.pacs-social-link svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: currentColor;
+}
+
+.pacs-social-link[data-social="instagram"] svg,
+.pacs-social-link[data-social="whatsapp"] svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pacs-social-link[data-social="instagram"] .instagram-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.pacs-social-link[data-social="whatsapp"] svg path:last-child {
+  fill: currentColor;
+  stroke: none;
+}
+
+.local-pacs-contact a:focus-visible {
+  outline: 3px solid rgba(30, 122, 58, 0.42);
+  outline-offset: 3px;
+}
+
 .local-pacs-contact div {
   display: flex;
   flex-direction: column;
@@ -1067,6 +1135,17 @@ button,
     width: 100%;
   }
 
+  .local-pacs-contact .pacs-social-links {
+    grid-column: 1 / -1;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .local-pacs-contact .pacs-social-link {
+    width: auto;
+  }
+
   .menu-toggle {
     display: block;
   }
@@ -1162,4 +1241,277 @@ button,
     width: 100%;
     justify-content: center;
   }
+
+  .local-pacs-contact .pacs-social-links {
+    margin-top: 4px;
+    gap: 7px;
+  }
+
+  .local-pacs-contact .pacs-social-link {
+    flex: 1 1 105px;
+    min-width: 0;
+    padding: 0 9px;
+  }
+}
+
+/* PACS chairman card: illustrated contact panel */
+.local-pacs-contact {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.34fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 56px);
+  min-height: 330px;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 38px);
+  border: 2px solid rgba(30, 122, 58, 0.42);
+  border-radius: 22px;
+  background: linear-gradient(90deg, rgba(246, 255, 240, 0.74), rgba(255, 255, 255, 0.94) 32%, rgba(250, 255, 237, 0.9) 72%, rgba(235, 250, 223, 0.72)), url("assets/crop-rice-paddy.webp") center / cover;
+  box-shadow: 0 12px 30px rgba(21, 86, 42, 0.18);
+}
+
+.pacs-portrait {
+  position: relative;
+  width: min(100%, 240px);
+  justify-self: center;
+  padding: 8px;
+  border: 3px solid #18823a;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(21, 86, 42, 0.16);
+}
+
+.local-pacs-contact img.pacs-photo {
+  width: 100%;
+  height: clamp(190px, 21vw, 250px);
+  max-width: none;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.pacs-portrait-caption {
+  display: grid;
+  gap: 1px;
+  margin: -3px -1px 0;
+  padding: 9px 12px 7px;
+  border-radius: 0 0 15px 15px;
+  color: #fff;
+  background: linear-gradient(135deg, #063b1a, #08722b);
+  text-align: center;
+}
+
+.local-pacs-contact .pacs-portrait-caption strong {
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.2;
+}
+
+.local-pacs-contact .pacs-portrait-caption span {
+  color: #efffee;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.pacs-contact-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.local-pacs-contact .pacs-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  padding: 5px 18px;
+  color: #fff;
+  background: linear-gradient(120deg, #075b23, #138e35, #075b23);
+  box-shadow: 0 4px 12px rgba(12, 91, 36, 0.2);
+  font-size: clamp(14px, 1.3vw, 18px);
+  letter-spacing: 0.07em;
+}
+
+.pacs-kicker svg {
+  width: 19px;
+  height: 19px;
+}
+
+.local-pacs-contact h3#lagma-pacs-title {
+  margin: 4px 0 15px;
+  color: #13251a;
+  font-size: clamp(27px, 3vw, 42px);
+  line-height: 1.15;
+}
+
+.local-pacs-contact .pacs-call-button {
+  display: flex;
+  width: min(100%, 560px);
+  min-height: 66px;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 0 0 15px;
+  padding: 10px 22px;
+  border: 3px solid rgba(255, 255, 255, 0.88);
+  color: #fff;
+  background: linear-gradient(115deg, #078b37, #00a849 54%, #08752b);
+  box-shadow: 0 6px 16px rgba(8, 111, 43, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-size: clamp(18px, 2.2vw, 30px);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.local-pacs-contact .pacs-call-button:hover {
+  color: #fff;
+  background: linear-gradient(115deg, #08752b, #078b37 54%, #056324);
+  filter: saturate(1.12);
+  box-shadow: 0 9px 20px rgba(8, 111, 43, 0.38);
+  transform: translateY(-2px);
+}
+
+.pacs-call-button > svg {
+  width: 30px;
+  height: 30px;
+}
+
+.pacs-call-button > span {
+  margin-left: 8px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.58);
+  color: #fff;
+  font-size: clamp(14px, 1.4vw, 19px);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.local-pacs-contact .pacs-social-links {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.local-pacs-contact .pacs-social-link {
+  display: flex;
+  min-width: 0;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(10, 50, 20, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  text-align: left;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.local-pacs-contact .pacs-social-link:hover {
+  color: #fff;
+  filter: brightness(1.08) saturate(1.12);
+  box-shadow: 0 9px 19px rgba(10, 50, 20, 0.28);
+  transform: translateY(-3px);
+}
+
+.pacs-social-link[data-social="facebook"] { background: linear-gradient(120deg, #0879ec, #0753c8); }
+.pacs-social-link[data-social="instagram"] { background: linear-gradient(120deg, #ff9d18, #ec285a 48%, #8715a5); }
+.pacs-social-link[data-social="whatsapp"] { background: linear-gradient(120deg, #0aa744, #087d31); }
+
+.pacs-social-link > svg {
+  width: clamp(25px, 3vw, 39px);
+  height: clamp(25px, 3vw, 39px);
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.pacs-social-link[data-social="instagram"] > svg,
+.pacs-social-link[data-social="whatsapp"] > svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pacs-social-link[data-social="instagram"] .instagram-dot,
+.pacs-social-link[data-social="whatsapp"] svg path:last-child {
+  fill: currentColor;
+  stroke: none;
+}
+
+.pacs-social-link > span {
+  min-width: 0;
+  color: #fff;
+  font-size: clamp(13px, 1.25vw, 18px);
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.pacs-social-link small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.83em;
+  font-weight: 650;
+}
+
+.pacs-social-link b {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.local-pacs-contact .pacs-signoff {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  color: #173b20;
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-weight: 850;
+}
+
+.pacs-signoff svg { width: 25px; height: 25px; }
+
+.local-pacs-contact a:focus-visible {
+  outline: 3px solid #173b20;
+  outline-offset: 4px;
+}
+
+@media (max-width: 780px) {
+  .local-pacs-contact {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+    background-image: linear-gradient(rgba(250, 255, 247, 0.88), rgba(250, 255, 247, 0.92)), url("assets/crop-rice-paddy.webp");
+  }
+
+  .pacs-portrait { width: min(100%, 210px); }
+  .local-pacs-contact img.pacs-photo { height: 180px; }
+  .local-pacs-contact .pacs-call-button { min-height: 58px; }
+}
+
+@media (max-width: 520px) {
+  .local-pacs-contact { padding: 16px 12px; border-radius: 16px; }
+  .local-pacs-contact .pacs-social-links { grid-template-columns: 1fr; gap: 9px; }
+  .local-pacs-contact .pacs-social-link { min-height: 58px; padding: 8px 15px; }
+  .pacs-social-link > svg { width: 30px; height: 30px; }
+  .pacs-social-link > span { font-size: 16px; }
+  .local-pacs-contact .pacs-call-button { gap: 9px; padding: 9px 12px; font-size: 21px; }
+  .pacs-call-button > svg { width: 24px; height: 24px; }
+  .pacs-call-button > span { margin-left: 3px; padding-left: 10px; font-size: 13px; }
 }
