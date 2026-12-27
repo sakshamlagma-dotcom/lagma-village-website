@@ -1638,3 +1638,7 @@ button,
   .local-pacs-contact .pacs-social-links { grid-template-columns: 1fr; }
   .local-pacs-contact .pacs-social-link { min-height: 54px; }
 }
+
+.pacs-feature-section { padding: 24px clamp(18px, 5vw, 72px) 12px; }
+@media (max-width: 780px) { .pacs-feature-section { padding-top: 18px; } }
+
