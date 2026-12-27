@@ -1642,3 +1642,30 @@ button,
 .pacs-feature-section { padding: 24px clamp(18px, 5vw, 72px) 12px; }
 @media (max-width: 780px) { .pacs-feature-section { padding-top: 18px; } }
 
+.nav-links a {
+  gap: 9px;
+}
+
+.nav-links a > svg.lucide {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.2;
+  transition: transform 160ms ease;
+}
+
+.nav-links a:hover > svg.lucide {
+  transform: translateY(-1px) scale(1.06);
+}
+
+.nav-links a[data-icon="cloud-sun"] > svg { color: #c58a18; }
+.nav-links a[data-icon="leaf"] > svg { color: #238148; }
+.nav-links a[data-icon="shield-plus"] > svg { color: #17733a; }
+.nav-links a[data-icon="indian-rupee"] > svg { color: #d29a1e; }
+.nav-links a[data-icon="wheat"] > svg { color: #ad7b16; }
+.nav-links a[data-icon="milk"] > svg { color: #637b6a; }
+.nav-links a[data-icon="link-2"] > svg { color: #245d36; }
+
+@media (max-width: 780px) {
+  .nav-links a > svg.lucide { width: 21px; height: 21px; }
+}
+
