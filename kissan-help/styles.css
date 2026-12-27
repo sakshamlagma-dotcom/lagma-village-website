@@ -1515,3 +1515,126 @@ button,
   .pacs-call-button > svg { width: 24px; height: 24px; }
   .pacs-call-button > span { margin-left: 3px; padding-left: 10px; font-size: 13px; }
 }
+
+/* Classic, understated finish for the PACS contact card */
+.local-pacs-contact {
+  border: 1px solid #c8d7c4;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.94) 48%, rgba(248, 251, 244, 0.9)), url("assets/crop-rice-paddy.webp") center / cover;
+  box-shadow: 0 10px 28px rgba(24, 55, 31, 0.1);
+}
+
+.pacs-portrait {
+  padding: 6px;
+  border: 1px solid #a9bea8;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(24, 55, 31, 0.12);
+}
+
+.local-pacs-contact img.pacs-photo {
+  border-radius: 7px;
+  object-position: center 15%;
+}
+
+.pacs-portrait-caption {
+  margin: 8px 0 0;
+  padding: 5px 4px 3px;
+  border-radius: 0;
+  color: #1e3925;
+  background: transparent;
+}
+
+.local-pacs-contact .pacs-portrait-caption span {
+  color: #526454;
+  font-size: 13px;
+}
+
+.local-pacs-contact .pacs-kicker {
+  gap: 9px;
+  border: 0;
+  border-radius: 5px;
+  padding: 0;
+  color: #28623a;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.pacs-kicker svg { width: 17px; height: 17px; }
+
+.local-pacs-contact h3#lagma-pacs-title {
+  margin: 7px 0 18px;
+  color: #1a2c1e;
+  font-size: clamp(26px, 2.7vw, 38px);
+}
+
+.local-pacs-contact .pacs-call-button {
+  min-height: 58px;
+  border: 1px solid #175b2d;
+  border-radius: 10px;
+  background: #1c7138;
+  box-shadow: 0 4px 10px rgba(21, 86, 42, 0.16);
+  font-size: clamp(20px, 2vw, 27px);
+}
+
+.local-pacs-contact .pacs-call-button:hover {
+  background: #155c2e;
+  box-shadow: 0 6px 14px rgba(21, 86, 42, 0.22);
+  transform: translateY(-1px);
+}
+
+.pacs-call-button > span { font-weight: 650; }
+
+.local-pacs-contact .pacs-social-links { gap: 10px; }
+
+.local-pacs-contact .pacs-social-link {
+  min-height: 60px;
+  border: 1px solid #cbd8c8;
+  border-radius: 10px;
+  color: #263e2b;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 8px rgba(24, 55, 31, 0.08);
+}
+
+.local-pacs-contact .pacs-social-link:hover {
+  color: #173c22;
+  border-color: #719779;
+  background: #f3f8f1;
+  box-shadow: 0 5px 12px rgba(24, 55, 31, 0.13);
+  transform: translateY(-1px);
+}
+
+.pacs-social-link[data-social="facebook"] { color: #24569a; }
+.pacs-social-link[data-social="instagram"] { color: #9b3b55; }
+.pacs-social-link[data-social="whatsapp"] { color: #267343; }
+.pacs-social-link > span { color: #253b2a; font-weight: 750; }
+.pacs-social-link small { color: #647365; font-weight: 600; }
+
+.pacs-social-link b {
+  width: 25px;
+  height: 25px;
+  flex-basis: 25px;
+  border: 1px solid #c9d5c8;
+  color: #426148;
+  font-size: 20px;
+}
+
+.local-pacs-contact .pacs-signoff {
+  color: #49614c;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pacs-signoff svg { width: 21px; height: 21px; }
+
+@media (max-width: 780px) {
+  .local-pacs-contact {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.9)), url("assets/crop-rice-paddy.webp");
+  }
+}
+
+@media (max-width: 520px) {
+  .local-pacs-contact .pacs-social-links { grid-template-columns: 1fr; }
+  .local-pacs-contact .pacs-social-link { min-height: 54px; }
+}
