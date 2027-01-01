@@ -353,6 +353,29 @@
     .browser-caption strong { font-size: .7rem; }
     .browser-caption span { color: rgba(255, 255, 255, .7); }
 
+    .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .project-tile {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: clamp(23px, 3vw, 34px);
+      border: 1px solid rgba(215, 173, 89, .3);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #102a21, #0d211a 70%, #153526);
+      box-shadow: 0 18px 44px rgba(12, 35, 25, .1);
+      color: #f7f7f2;
+      transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+    }
+    .project-tile:hover { transform: translateY(-4px); border-color: rgba(240, 217, 159, .72); box-shadow: 0 24px 48px rgba(12, 35, 25, .16); }
+    .project-tile:focus-within { border-color: var(--gold-light); }
+    .project-tile-heading { display: flex; min-width: 0; align-items: center; gap: 15px; }
+    .project-tile-icon { display: grid; width: 54px; height: 54px; flex: 0 0 54px; place-items: center; border: 1px solid rgba(240, 217, 159, .38); border-radius: 16px; background: rgba(240, 217, 159, .09); color: var(--gold-light); }
+    .project-tile-icon svg { width: 27px; height: 27px; }
+    .project-tile .project-label { display: block; margin: 0 0 4px; font-size: .64rem; letter-spacing: .1em; line-height: 1.5; }
+    .project-tile h3 { margin: 0; color: #f7f7f2; font: 500 clamp(1.55rem, 2.5vw, 2rem)/1.15 var(--serif); letter-spacing: -.035em; }
+    .project-tile > p { margin: 20px 0 0; color: rgba(241, 246, 241, .7); }
+    .project-tile .project-links { margin-top: auto; padding-top: 24px; }
+
     .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
     .skill-card {
       display: flex;
@@ -464,6 +487,7 @@
       .hero h1 { max-width: 11ch; font-size: clamp(3.5rem, 13vw, 5.3rem); }
       .about-grid { grid-template-columns: 1fr; }
       .project-card { grid-template-columns: 1fr; }
+      .project-list { grid-template-columns: 1fr; }
       .project-preview { min-height: 310px; margin: 0 13px 13px; }
       .connect-panel { align-items: flex-start; flex-direction: column; }
       .footer-grid { align-items: flex-start; flex-direction: column; }
@@ -520,6 +544,8 @@
     <symbol id="icon-performance" viewBox="0 0 24 24"><path d="M4.5 18a9 9 0 1 1 15 0M12 13l4-5m-4 10h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4v1m7.1 2.9-.7.7M4.9 7.9l.7.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
     <symbol id="icon-git" viewBox="0 0 24 24"><path d="m11 3 9.5 9.5a1.8 1.8 0 0 1 0 2.5L15 20.5a1.8 1.8 0 0 1-2.5 0L3 11a1.8 1.8 0 0 1 0-2.5L8.5 3a1.8 1.8 0 0 1 2.5 0Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.3 8.3 7.4 7.4m-2.4-8.1a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0ZM9.7 15.7a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Zm7 14 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-newspaper" viewBox="0 0 24 24"><path d="M5 4h14v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 8h8M8 11h8M8 14h3m2 0h3M8 17h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="icon-chess-knight" viewBox="0 0 24 24"><path d="M5 21h15v-2h-2v-4l-3-3-.8-5.2L10 4 6 5 4.5 8 8 10l-1 3-3 3v3H3v2h2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M7.7 7.4h.01M8 17h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
     <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   </svg>
 
@@ -590,8 +616,8 @@
       <div class="wrap">
         <header class="section-head reveal">
           <p class="section-kicker">Selected work</p>
-          <h2>Featured Project</h2>
-          <p>A community-first digital home built to make local information and services easier to find.</p>
+          <h2>Featured Projects</h2>
+          <p>Digital projects for community information, local journalism, and online chess.</p>
         </header>
         <article class="project-card reveal">
           <div class="project-copy">
@@ -602,7 +628,7 @@
               <span>Community</span><span>Public services</span><span>Responsive web</span>
             </div>
             <div class="project-links">
-              <a class="button button-primary" href="https://lagma.online/" target="_blank" rel="noopener noreferrer">Live Website <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+              <a class="button button-primary" href="https://lagma.online/" target="_blank" rel="noopener noreferrer">Visit Website <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
               <a class="button button-quiet" href="https://github.com/sakshamlagma-dotcom/lagma-village-website" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-github"/></svg> Source Code</a>
             </div>
           </div>
@@ -617,6 +643,34 @@
             </div>
           </div>
         </article>
+        <div class="project-list" aria-label="Additional projects">
+          <article class="project-tile reveal" aria-labelledby="saharsa-news-title">
+            <div class="project-tile-heading">
+              <span class="project-tile-icon"><svg aria-hidden="true"><use href="#icon-newspaper"/></svg></span>
+              <div>
+                <p class="project-label">Local News &amp; Digital Journalism Platform</p>
+                <h3 id="saharsa-news-title">Saharsa News</h3>
+              </div>
+            </div>
+            <p>A local news and digital journalism platform for Saharsa district updates, reporting, and community stories.</p>
+            <div class="project-links">
+              <a class="button button-primary" href="https://saharsanews.online/" target="_blank" rel="noopener noreferrer">Visit Website <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="project-tile reveal reveal-delay-1" aria-labelledby="chessnova-title">
+            <div class="project-tile-heading">
+              <span class="project-tile-icon"><svg aria-hidden="true"><use href="#icon-chess-knight"/></svg></span>
+              <div>
+                <p class="project-label">Online Chess Platform</p>
+                <h3 id="chessnova-title">ChessNova</h3>
+              </div>
+            </div>
+            <p>An online chess platform for playing games and developing thoughtful strategy.</p>
+            <div class="project-links">
+              <a class="button button-primary" href="https://chessnova-lagma.web.app/" target="_blank" rel="noopener noreferrer">Visit Website <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 

@@ -17,3 +17,28 @@ test("creator page links to the Instagram profile in its structured data", async
   assert.match(html, /@saksham_6174/);
   assert.doesNotMatch(html, /saksham_6147/);
 });
+
+test("creator projects are ordered and link to their live websites in new tabs", async () => {
+  const html = await readFile(path.join(root, "creator.html"), "utf8");
+  const projectStart = html.indexOf('<section class="section" id="projects">');
+  const projectEnd = html.indexOf('<section class="section" id="skills">', projectStart);
+  const projects = html.slice(projectStart, projectEnd);
+  const projectUrls = [
+    "https://lagma.online/",
+    "https://saharsanews.online/",
+    "https://chessnova-lagma.web.app/",
+  ];
+
+  assert.ok(projectStart >= 0);
+  assert.ok(projectEnd > projectStart);
+  let lastProjectIndex = -1;
+  for (const url of projectUrls) {
+    const link = `href="${url}" target="_blank" rel="noopener noreferrer"`;
+    const projectIndex = projects.indexOf(link);
+    assert.ok(projectIndex > lastProjectIndex, `${url} should be in project order`);
+    assert.ok(projects.includes(`${link}>Visit Website`), `${url} should have a Visit Website button`);
+    lastProjectIndex = projectIndex;
+  }
+  assert.ok(projects.includes('href="#icon-newspaper"'));
+  assert.ok(projects.includes('href="#icon-chess-knight"'));
+});
