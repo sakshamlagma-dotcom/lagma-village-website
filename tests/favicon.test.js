@@ -37,9 +37,9 @@ test("village pages reference both favicon PNG sizes", async () => {
   const pages = [...rootPages, "kissan-help/index.html", "kissan-help/mausam.html"];
   for (const page of pages) {
     const html = await readFile(path.join(root, page), "utf8");
-    assert.match(html, /favicon\.ico\?v=1/, page);
-    assert.match(html, /lagma-icon-512\.png\?v=2/, page);
-    assert.match(html, /lagma-icon-192\.png\?v=2/, page);
+    assert.match(html, /favicon\.ico\?v=2/, page);
+    assert.match(html, /lagma-icon-512\.png\?v=3/, page);
+    assert.match(html, /lagma-icon-192\.png\?v=3/, page);
   }
 });
 
