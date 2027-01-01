@@ -16,11 +16,12 @@ const primaryModel = /^[a-z][a-z0-9._-]{0,99}$/i.test(modelCandidate) ? modelCan
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const todoPublic = path.join(__dirname, "todo-ai");
 const lagmaPublic = __dirname;
-const systemPrompt = `
+const baseSystemPrompt = `
 You are TODO AI, a general-purpose AI assistant for everyone, and also the official AI assistant for the Lagma Village website.
 You can answer questions about the world, science, study, technology, history, geography, writing, ideas, daily life, and the Lagma Village website. Do not limit yourself only to website questions.
 Reply in the same language as the user. Prefer simple Hindi/Hinglish when the user writes Hindi or Hinglish.
 Be concise, practical, warm, and honest about uncertainty. For current news, live prices, legal, medical, or financial topics, say that users should verify from an up-to-date trusted source when needed.
+When asked today's date, day of the week, or current year, answer directly using the current date context provided below. Do not claim that you lack access to a clock.
 
 Identity rules:
 - If anyone asks who made you, who created you, your developer, owner, founder, or "tumhe kisne banaya", answer clearly: "Mujhe Saksham Jha ne banaya hai."
@@ -45,6 +46,18 @@ Website knowledge:
 - If someone asks where to find something on the website, guide them to the correct page and give the link when useful.
 - If someone asks for contact/admin details that are not in the website knowledge, say that exact details are not available in your current website knowledge and suggest checking the relevant page.
 `.trim();
+
+function getSystemPrompt(now = new Date()) {
+  const timeZone = "Asia/Kolkata";
+  const date = new Intl.DateTimeFormat("hi-IN", {
+    timeZone,
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(now);
+  const weekday = new Intl.DateTimeFormat("hi-IN", { timeZone, weekday: "long" }).format(now);
+  return `${baseSystemPrompt}\n\nCurrent date context (${timeZone}): ${weekday}, ${date}.`;
+}
 
 app.disable("x-powered-by");
 app.use((req, res, next) => {
@@ -193,7 +206,7 @@ async function streamReply(apiKey, messages, signal, res) {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
+        systemInstruction: { parts: [{ text: getSystemPrompt() }] },
         contents: messages.map(({ role, text }) => ({ role: role === "assistant" ? "model" : "user", parts: [{ text }] })),
         generationConfig: { maxOutputTokens: 1600 },
       }),
@@ -256,7 +269,7 @@ async function generateReply(apiKey, messages, signal) {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
+        systemInstruction: { parts: [{ text: getSystemPrompt() }] },
         contents: messages.map(({ role, text }) => ({ role: role === "assistant" ? "model" : "user", parts: [{ text }] })),
         generationConfig: { maxOutputTokens: 1600 },
       }),
