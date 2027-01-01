@@ -1,4 +1,4 @@
-const CACHE = "lagma-village-v63";
+const CACHE = "lagma-village-v64";
 const ASSETS = [
   "./",
   "./index.html",
