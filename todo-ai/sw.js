@@ -1,4 +1,4 @@
-const CACHE = 'todo-ai-v16';
+const CACHE = 'todo-ai-v17';
 const CORE = [
   './',
   './index.html',

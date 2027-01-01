@@ -76,8 +76,9 @@ function homeHarness({ fetch = async () => ({ ok: true, json: async () => ({ cur
     Promise,
     fetch,
     localStorage: memoryStorage,
-    document: { createElement: (tagName) => ({ tagName, attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }) },
+    document: { createElement: (tagName) => ({ tagName, dataset: {}, style: { setProperty() {} }, attributes: {}, innerHTML: "", querySelector() { return null; }, setAttribute(name, value) { this.attributes[name] = value; } }) },
     lucide: { createIcons() {} },
+    setInterval: () => 1,
     setTimeout: (callback, milliseconds) => setTimeout(callback, milliseconds >= 12000 ? timerScale : milliseconds),
     clearTimeout
   });
@@ -237,7 +238,7 @@ test("homepage weather succeeds, maps icons, and saves a valid cache record", as
   assert.equal(app.badge.dataset.weatherState, "loaded");
   assert.equal(app.badge.dataset.dayPeriod, "day");
   assert.ok(app.badge.states.has("weather-day"));
-  assert.ok(app.storage.has("lagma-home-weather-v3"));
+  assert.ok(app.storage.has("lagma-home-weather-v7"));
 });
 
 test("homepage animation state uses API day status and Lagma-local fallback", async () => {
@@ -308,7 +309,7 @@ test("homepage cache validates freshness, expiry, future dates, and malformed st
   ];
   for (const [name, record, expectedState, shouldFetch] of cases) await t.test(name, async () => {
     let requests = 0;
-    const cache = new Map([["lagma-home-weather-v3", record]]);
+    const cache = new Map([["lagma-home-weather-v7", record]]);
     const fetch = async () => { requests += 1; throw new Error("offline"); };
     const app = homeHarness({ fetch, storage: cache });
     await new Promise((resolve) => setTimeout(resolve, 10));
@@ -331,9 +332,9 @@ test("weather page CSS retains narrow layouts, visible focus, and reduced-motion
   assert.match(homeCss, /grid-template-columns: 24px auto auto minmax\(0, 1fr\)/);
   assert.match(homeCss, /prefers-reduced-motion:\s*reduce/);
   const home = await readFile(path.join(root, "index.html"), "utf8");
-  assert.match(home, /weather-home\.js\?v=2/);
+  assert.match(home, /weather-home\.js\?v=8/);
   const worker = await readFile(path.join(root, "sw.js"), "utf8");
-  assert.match(worker, /lagma-village-v55/);
+  assert.match(worker, /lagma-village-v62/);
   const page = await readFile(path.join(root, "kissan-help", "mausam.html"), "utf8");
   const script = await readFile(path.join(root, "kissan-help", "mausam.js"), "utf8");
   assert.match(script, /id = "retry-weather"/);

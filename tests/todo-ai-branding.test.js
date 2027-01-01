@@ -30,7 +30,7 @@ test("TODO AI PWA manifest icon files exist and declare their actual sizes", asy
     [
       { src: "assets/icons/logo-192.png", sizes: "192x192" },
       { src: "assets/icons/logo-512.png", sizes: "512x512" },
-      { src: "assets/icons/logo.svg", sizes: "512x512" },
+      { src: "assets/icons/logo.svg", sizes: "any" },
     ],
   );
 

@@ -17,6 +17,8 @@ const mockProvider = `
 const encoder = new TextEncoder();
 globalThis.fetch = async (url, options = {}) => {
   const payload = JSON.parse(options.body || '{}');
+  const systemPrompt = payload.systemInstruction?.parts?.[0]?.text || '';
+  if (!systemPrompt.includes('Current date context (Asia/Kolkata):')) throw new Error('Current India date context is missing.');
   if (payload.generationConfig?.temperature !== undefined) throw new Error('Gemini temperature override must be omitted.');
   const prompt = payload.contents?.at(-1)?.parts?.[0]?.text || '';
   if (!String(url).includes('/models/gemini-3.5-flash-lite:')) return new Response('{}', { status: 404 });
